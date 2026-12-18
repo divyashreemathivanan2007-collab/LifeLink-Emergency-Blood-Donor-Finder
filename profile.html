@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Profile</title>
+</head>
+<body style="font-family: Arial; background: #fff5f5; padding: 30px;">
+
+    <div style="max-width: 450px; margin: auto; background: white; padding: 25px; border-radius: 12px;">
+
+        <h1 style="color: #c62828; text-align: center;">My Profile</h1>
+
+        <p><strong>Name:</strong> {{ donor.name }}</p>
+        <p><strong>Age:</strong> {{ donor.age }}</p>
+        <p><strong>Email:</strong> {{ donor.email }}</p>
+        <p><strong>Phone:</strong> {{ donor.phone }}</p>
+        <p><strong>Blood Group:</strong> {{ donor.blood_group }}</p>
+        <p><strong>City:</strong> {{ donor.city }}</p>
+
+        <p><strong>Availability:</strong>
+            {% if donor.is_available %}
+                Available
+            {% else %}
+                Not Available
+            {% endif %}
+        </p>
+        <a href="{% url 'edit_profile' %}"
+           style="display: inline-block; background: #c62828; color: white; padding: 10px 18px; border-radius: 6px; text-decoration: none;">
+           Edit Profile
+        </a>
+<form method="POST" action="{% url 'update_availability' %}">
+    {% csrf_token %}
+
+    <button type="submit">
+        {% if donor.is_available %}
+            Mark as Not Available
+        {% else %}
+            Mark as Available
+        {% endif %}
+    </button>
+</form>
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

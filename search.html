@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Blood Donors</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f5;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c62828;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🩸 Find Blood Donors</h1>
+
+        <form method="GET">
+            <label>Blood Group</label>
+
+            <select name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+
+            <label>City</label>
+            <input type="text" name="city" placeholder="Enter your city">
+             <label>Pincode</label>
+            <input type="text" name="pincode"
+            placeholder="Enter 6-digit Pincode"
+            maxlength="6" pattern="[0-9]{6}">
+
+            <button type="submit">Search Donors</button>
+        </form>
+        {% if donors %}
+    <h2>🩸 Available Donors</h2>
+
+    {% for donor in donors %}
+        <div style="
+            background: #fff5f5;
+            border-left: 5px solid #c62828;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #ddd;
+        ">
+            <h3 style="color: #c62828;">
+                {{ donor.name }}
+            </h3>
+
+            <p><strong>Blood Group:</strong> {{ donor.blood_group }}</p>
+            <p><strong>City:</strong> {{ donor.city }}</p>
+            <p>
+    <strong>Contact:</strong>
+    {{ donor.phone }}
+</p>
+<a href="tel:{{ donor.phone }}"
+   style="
+       display: inline-block;
+       background: #c62828;
+       color: white;
+       padding: 10px 18px;
+       margin-top: 10px;
+       border-radius: 6px;
+       text-decoration: none;
+       font-weight: bold;
+   ">
+    📞 Call Donor
+</a>
+
+            <span style="
+                background: #e8f5e9;
+                color: green;
+                padding: 6px 12px;
+                border-radius: 20px;
+            ">
+                Available
+            </span>
+        </div>
+    {% endfor %}
+
+{% elif request.GET.blood_group %}
+    <p style="color:red; text-align:center;">
+        No donors found!
+    </p>
+{% endif %}
+    </div>
+</body>
+</html>

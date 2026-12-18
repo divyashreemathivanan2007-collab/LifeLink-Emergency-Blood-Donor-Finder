@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Blood Request - LifeLink</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+        h2 {
+            color: #c62828;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #c62828;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🩸 Emergency Blood Request</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+
+            <label>Blood Group</label>
+            <select name="blood_group" required>
+                <option value="">Select Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+
+            <label>City</label>
+            <input type="text" name="city" required>
+
+            <label>Pincode</label>
+            <input type="text" name="pincode"
+                   maxlength="6" pattern="[0-9]{6}" required>
+
+            <label>Units Required</label>
+            <input type="number" name="units" min="1" required>
+
+            <label>Contact Phone</label>
+            <input type="tel" name="contact_phone"
+                   maxlength="15" required>
+
+            <button type="submit">Submit Emergency Request</button>
+        </form>
+    </div>
+</body>
+</html>
